@@ -2,6 +2,8 @@
 import sqlite3
 import pandas as pd
 import streamlit as st
+import subprocess
+import sys
 from datetime import date
 from pathlib import Path
 
@@ -23,8 +25,40 @@ st.set_page_config(
 
 DB_PATH = Path(__file__).resolve().parent / "atlas.db"
 
-if not DB_PATH.is_file():
-    st.error("atlas.db was not found.")
+
+@st.cache_resource
+def initialize_database():
+
+    if not DB_PATH.is_file():
+
+        project_dir = DB_PATH.parent
+
+        try:
+            subprocess.run(
+                [sys.executable, str(project_dir / "init_db.py")],
+                cwd=project_dir,
+                check=True
+            )
+
+            subprocess.run(
+                [sys.executable, str(project_dir / "generate_data.py")],
+                cwd=project_dir,
+                check=True
+            )
+
+        except (OSError, subprocess.CalledProcessError):
+            DB_PATH.unlink(missing_ok=True)
+            raise
+
+    return True
+
+
+try:
+    with st.spinner("Initializing Atlas database..."):
+        initialize_database()
+
+except (OSError, subprocess.CalledProcessError):
+    st.error("Unable to initialize the Atlas database.")
     st.stop()
 
 connection = sqlite3.connect(DB_PATH)
