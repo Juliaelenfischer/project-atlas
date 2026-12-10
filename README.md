@@ -5,6 +5,18 @@
 
 Developed by Julia Fischer
 
+
+## Live Demo
+
+[![Launch ATLAS](https://img.shields.io/badge/ATLAS-Live_Demo-24966d?style=for-the-badge)](https://atlas-revenue-intelligence.streamlit.app/)
+
+Explore the interactive dashboard directly in your browser.
+No installation required.
+
+**Professional Portfolio:**  
+[Julia Fischer | Hospitality, Data & Technology](https://julia-fischer-project-atlas.lovable.app/)
+
+
 ## Project Overview
 
 ATLAS is a hotel revenue intelligence application designed
